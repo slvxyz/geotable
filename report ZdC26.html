@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geo Advent Calendar Ranking 2026</title>
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700&subset=latin,latin-ext" rel="stylesheet">
+  <style>
+    :root { color-scheme:light; --ink:#333; --muted:#666; --green:#02874d; --line:#ddd; --paper:#f5f5f5; --white:#fff; --shadow:0 8px 24px #00000012; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 "Noto Sans",Arial,sans-serif; }
+    main { width:min(1024px,calc(100% - 40px)); margin:40px auto 64px; }
+    header { padding:clamp(24px,5vw,48px); border-radius:8px; color:white; background:var(--green); box-shadow:var(--shadow); }
+    h1 { margin:0 0 8px; font-size:clamp(1.8rem,5vw,2.8rem); line-height:1.12; letter-spacing:-.03em; }
+    header p { max-width:620px; margin:0; color:#fff; }
+    .toolbar { display:flex; justify-content:flex-end; margin:18px 0; color:var(--muted); font-size:.88rem; }
+    .toolbar span { padding:8px 13px; border:1px solid var(--line); border-radius:4px; background:var(--white); }
+    .ranking,.matrix,.rules,.details { margin-top:28px; }
+    h2 { margin:0 0 12px; font-size:1.25rem; letter-spacing:-.015em; }
+    .table-wrap { overflow-x:auto; background:var(--white); border:1px solid var(--line); border-radius:6px; box-shadow:var(--shadow); }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:15px 20px; text-align:left; border-bottom:1px solid var(--line); }
+    th { background:#f5f5f5; color:var(--muted); font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .ranking th:last-child { text-align:right; }
+    th button { padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; cursor:pointer; }
+    th button:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+    .ranking td { font-weight:700; }
+    .ranking td[data-label="Geocacher"] { white-space:nowrap; }
+    .matrix table { width:max-content; min-width:100%; }
+    .matrix th:not(:first-child),.matrix td { text-align:center; white-space:nowrap; }
+    .matrix th:first-child { text-align:left; }
+    .matrix td { font-variant-numeric:tabular-nums; }
+    .player-identity { display:inline-flex; align-items:center; white-space:nowrap; }
+    .player-avatar { width:32px; height:32px; margin-right:10px; border-radius:50%; object-fit:cover; vertical-align:middle; }
+    tbody tr:hover { background:#f8f8f8; }
+    tr:last-child td { border-bottom:0; } td.points { color:var(--green); text-align:right; font-size:1.12rem; font-weight:800; font-variant-numeric:tabular-nums; }
+    td.position { width:78px; color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; }
+    .rules { padding:20px 22px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--muted); font-size:.92rem; box-shadow:var(--shadow); }
+    .rules strong { color:var(--ink); }
+    details { margin:10px 0; padding:14px 17px; border:1px solid var(--line); border-radius:6px; background:var(--white); box-shadow:var(--shadow); }
+    summary { cursor:pointer; font-weight:680; }
+    summary a { color:var(--green); text-decoration-thickness:1px; text-underline-offset:3px; }
+    .not-yet-published { color:#c62828; }
+    .entries { margin:12px 0 0; padding:12px 0 0 20px; border-top:1px solid var(--line); color:var(--muted); }
+    .entries li { padding:3px 0; }
+    .cache-number { color:var(--muted); font-variant-numeric:tabular-nums; }
+    .details-hint { margin:-4px 0 12px; color:var(--muted); }
+    .toggle-hint { display:inline-block; margin-left:10px; padding:2px 8px; border:1px solid var(--line); border-radius:12px; color:var(--green); font-size:.72rem; font-weight:700; white-space:nowrap; }
+    .toggle-close { display:none; }
+    details[open] .toggle-open { display:none; }
+    details[open] .toggle-close { display:inline-block; }
+    a { color:var(--green); } .empty { color:var(--muted); text-align:center; }
+    .mobile-sort { display:none; }
+    .sort-hint { margin-left:8px; color:var(--muted); font-size:.72em; font-weight:400; letter-spacing:0; }
+    @media (max-width:640px) {
+      .sort-hint { display:none; }
+      main { width:calc(100% - 24px); margin:18px auto 36px; }
+      header { padding:24px 21px; border-radius:19px; }
+      .toolbar { justify-content:flex-start; margin:14px 0; font-size:.78rem; }
+      .ranking,.matrix,.rules,.details { margin-top:22px; }
+      .table-wrap { overflow:visible; border:0; background:transparent; box-shadow:none; }
+      .matrix .table-wrap { overflow-x:auto; border:1px solid var(--line); background:var(--white); }
+      table,tbody { display:block; }
+      thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+      tbody tr { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; margin:10px 0; border:1px solid var(--line); border-radius:15px; background:var(--white); box-shadow:0 6px 18px #102f240b; }
+      td { min-width:0; padding:5px 4px; border:0; overflow-wrap:anywhere; }
+      td.position { grid-row:1; grid-column:1; width:auto; padding:9px 4px 5px; color:var(--muted); font-size:1rem; white-space:nowrap; }
+      td:nth-child(2) { grid-row:1; grid-column:2 / span 3; padding:9px 4px 5px; }
+      td:not(.empty)::before { content:attr(data-label); display:inline; margin:0 4px 0 0; color:var(--muted); font-size:.56rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; }
+      td:nth-child(3) { grid-row:2; grid-column:1; padding:5px 4px; white-space:nowrap; }
+      td:nth-child(4) { grid-row:2; grid-column:2; padding:5px 4px; white-space:nowrap; }
+      td:nth-child(5) { grid-row:2; grid-column:3; padding:5px 4px; white-space:nowrap; }
+      td:nth-child(6) { grid-row:2; grid-column:4; padding:5px 4px; white-space:nowrap; }
+      td:nth-child(7) { grid-row:2; grid-column:5; padding:5px 4px; white-space:nowrap; }
+      .ranking td:nth-child(3),.ranking td:nth-child(4),.ranking td:nth-child(5),
+      .ranking td:nth-child(6),.ranking td:nth-child(7) {
+        border-top:1px solid #eee; text-align:center; font-variant-numeric:tabular-nums;
+      }
+      .ranking td.position::before,.ranking td:nth-child(2)::before { display:none; }
+      .ranking td.position::after { content:"."; }
+      .ranking td:nth-child(3)::before,.ranking td:nth-child(4)::before,
+      .ranking td:nth-child(5)::before,.ranking td:nth-child(6)::before,
+      .ranking td:nth-child(7)::before,.ranking td.points::before {
+        display:inline; width:auto; margin-right:3px; font-size:.48rem; letter-spacing:0; white-space:nowrap;
+      }
+      .ranking td:nth-child(3)::before,.ranking td:nth-child(4)::before,
+      .ranking td:nth-child(5)::before,.ranking td:nth-child(6)::before {
+        content:attr(data-label) ":";
+      }
+      .ranking td:nth-child(7)::before { content:"Later:"; }
+      .ranking td.points::before { content:"Score:"; }
+      .ranking td:nth-child(2) a { font-size:.84rem; }
+      .ranking td[data-label="Geocacher"] { white-space:normal; }
+      .player-identity { display:flex; width:100%; min-width:0; white-space:normal; }
+      .player-identity a { min-width:0; overflow-wrap:anywhere; }
+      .player-avatar { flex:0 0 20px; width:20px; height:20px; margin-right:6px; }
+      td.points { grid-row:1; grid-column:5; display:block; padding:9px 4px 5px; border-top:0; text-align:left; font-size:.88rem; white-space:nowrap; }
+      .matrix table { display:table; width:max-content; min-width:100%; }
+      .matrix thead { position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip:auto; white-space:normal; border:0; }
+      .matrix tbody { display:table-row-group; }
+      .matrix tbody tr { display:table-row; margin:0; border:0; border-radius:0; background:var(--white); box-shadow:none; }
+      .matrix th,.matrix td { display:table-cell; min-width:76px; padding:10px 12px; overflow-wrap:normal; }
+      .matrix th:first-child,.matrix td:first-child { position:sticky; left:0; background:var(--white); }
+      .matrix td::before { display:none !important; content:none !important; }
+      td.empty { grid-column:1 / -1; }
+      .mobile-sort { display:flex; align-items:center; gap:6px; margin:0 0 10px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--muted); font-size:.82rem; white-space:nowrap; }
+      .mobile-sort select { flex:1 1 auto; min-width:0; max-width:42%; margin:0; border:0; background:transparent; color:var(--ink); font:inherit; }
+      .sort-status { display:inline; margin:0; color:var(--ink); font-size:.72rem; white-space:nowrap; }
+      .rules { padding:17px; }
+      details { padding:13px 14px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Geo Advent Calendar Ranking 2026</h1>
+    <p>Scores calculated from cache logs using the &#39;ZdC Geo Advent Calendar&#39; list.</p>
+  </header>
+<div class="toolbar"><span><a href="https://slvxyz.github.io/geotable/report%20ZdC26.html"><strong>Report</strong></a> generated on: <strong>26 December 2026, 12:31 </strong></span></div><section class="ranking"><h2>Leaderboard <span class="sort-hint">Click any header to sort values</span></h2><div class="table-wrap"><table><thead><tr><th data-type="number"><button type="button" aria-label="Sort by Place">Place</button></th><th data-type="text"><button type="button" aria-label="Sort by Geocacher">Geocacher</button></th><th data-type="number"><button type="button" aria-label="Sort by Caches">Caches</button></th><th data-type="number"><button type="button" aria-label="Sort by FTF">FTF</button></th><th data-type="number"><button type="button" aria-label="Sort by STF">STF</button></th><th data-type="number"><button type="button" aria-label="Sort by Same day">Same day</button></th><th data-type="number"><button type="button" aria-label="Sort by Later logs">Later logs</button></th><th data-type="number" aria-sort="descending"><button type="button" aria-label="Sort by Score">Score</button></th></tr></thead><tbody><tr><td class="position" data-label="Place">1</td><td data-label="Geocacher"><span class="player-identity"><img class="player-avatar" src="https://s3.amazonaws.com/gs-geo-images/796d8fd7-8c41-4ce7-ac0c-e62cfb95ab04_f.png" alt="" loading="lazy"><a href="https://www.geocaching.com/p/?u=Merino" target="_blank" rel="noopener">Merino</a></span></td><td data-label="Caches">1</td><td data-label="FTF">0</td><td data-label="STF">0</td><td data-label="Same day">0</td><td data-label="Later logs">0</td><td class="points" data-label="Score">1</td></tr></tbody></table></div></section>  <section class="rules">
+    <strong>Scoring rules:</strong>
+    <ul>
+        <li><strong>The owner</strong> receives <b>1 point</b> for each cache, including unpublished caches, and <b>1 additional point</b> for each “Found it” log from publication through 31 December 2026; </li>
+        <li><strong>First to Find</strong>: <b>5 points</b> when the log contains <code>{FTF}</code>, <code>[FTF]</code>, or <code>(FTF)</code>; plain FTF text is ignored; matching is case-insensitive; </li>
+        <li><strong>Second to Find</strong>: <b>3 points</b> when the log contains <code>{STF}</code>, <code>[STF]</code>, or <code>(STF)</code>; plain STF text is ignored; matching is case-insensitive; </li>
+        <li><strong>Found on publication day</strong>: <b>2 points</b>; </li>
+        <li><strong>Later eligible logs</strong> through 31 December 2026: <b>1 point</b>. </li>
+    </ul>
+  </section>
+<section class="matrix"><h2>Found it matrix</h2><p class="details-hint">Each cell shows caches found by that user / the owner's caches published through today.</p><div class="table-wrap"><table><thead><tr><th scope="col">Found by / Owner</th><th scope="col"><a href="https://www.geocaching.com/p/?u=Merino" target="_blank" rel="noopener">Merino</a></th></tr></thead><tbody><tr><th scope="row"><span class="player-identity"><img class="player-avatar" src="https://s3.amazonaws.com/gs-geo-images/796d8fd7-8c41-4ce7-ac0c-e62cfb95ab04_f.png" alt="" loading="lazy"><a href="https://www.geocaching.com/p/?u=Merino" target="_blank" rel="noopener">Merino</a></span></th><td data-label="Merino">-</td></tr></tbody></table></div></section>  <section class="details"><h2>Cache details</h2>
+    <p class="details-hint">Click any cache to view its scoring breakdown.</p>
+<details><summary><span class="cache-number">01.</span> <a href="https://www.geocaching.com/geocache/GCC1188" target="_blank" rel="noopener">[01.ZdC.26] Grigore al III-lea Ghica AL Bonus</a> · by <a href="https://www.geocaching.com/p/?u=%E2%99%88Merino" target="_blank" rel="noopener">♈Merino</a> · 0 Found it<span class="toggle-hint toggle-open" aria-hidden="true">Click to expand</span><span class="toggle-hint toggle-close" aria-hidden="true">Click to collapse</span></summary><ul class="entries"><li><strong>Owner:</strong> <a href="https://www.geocaching.com/p/?u=%E2%99%88Merino" target="_blank" rel="noopener">♈Merino</a> = 1 point + 0 Found it logs</li><li><strong>FTF:</strong> -</li><li><strong>STF:</strong> -</li><li><strong>Found on publication day:</strong> -</li><li><strong>Found after:</strong> -</li></ul></details>          </section>
+        </main>
+        <script>
+          const rankingHeaders = document.querySelectorAll(".ranking th button");
+          const mobileSort = document.createElement("label");
+          mobileSort.className = "mobile-sort";
+          mobileSort.append("Sort by ");
+          const mobileSortSelect = document.createElement("select");
+          mobileSortSelect.setAttribute("aria-label", "Choose sort column");
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "Choose column";
+          placeholder.disabled = true;
+          placeholder.selected = true;
+          mobileSortSelect.append(placeholder);
+          rankingHeaders.forEach((button, index) => {
+            const option = document.createElement("option");
+            option.value = index;
+            option.textContent = button.textContent;
+            mobileSortSelect.append(option);
+          });
+          const sortStatus = document.createElement("span");
+          sortStatus.className = "sort-status";
+          sortStatus.setAttribute("aria-live", "polite");
+          mobileSort.append(mobileSortSelect, sortStatus);
+          const updateSortStatus = button => {
+            const direction = button.closest("th").getAttribute("aria-sort");
+            sortStatus.textContent = `${button.textContent}: ${direction === "ascending" ? "ASC" : "DESC"}`;
+          };
+          rankingHeaders.forEach(button => {
+            button.addEventListener("click", () => {
+              const header = button.closest("th");
+              const table = header.closest("table");
+              const headers = Array.from(header.parentElement.children);
+              const column = headers.indexOf(header);
+              const pointsColumn = headers.findIndex(item => item.textContent.trim() === "Score");
+              const ascending = header.getAttribute("aria-sort") !== "ascending";
+              headers.forEach(item => item.removeAttribute("aria-sort"));
+              header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+              const numeric = header.dataset.type === "number";
+              const rows = Array.from(table.tBodies[0].rows)
+                .filter(row => !row.querySelector(".empty"));
+              rows.sort((left, right) => {
+                const a = left.cells[column].textContent.trim();
+                const b = right.cells[column].textContent.trim();
+                const comparison = numeric
+                  ? Number(a) - Number(b)
+                  : a.localeCompare(b, undefined, { sensitivity: "base" });
+                if (comparison !== 0) return (ascending ? 1 : -1) * comparison;
+                if (column === pointsColumn) return 0;
+                return Number(right.cells[pointsColumn].textContent.trim())
+                  - Number(left.cells[pointsColumn].textContent.trim());
+              });
+              rows.forEach(row => table.tBodies[0].appendChild(row));
+              updateSortStatus(button);
+            });
+          });
+          const initiallySortedButton = Array.from(rankingHeaders)
+            .find(button => button.closest("th").hasAttribute("aria-sort"));
+          if (initiallySortedButton) updateSortStatus(initiallySortedButton);
+          const mobileSortDirections = new Map();
+          mobileSortSelect.addEventListener("change", () => {
+            const selectedIndex = Number(mobileSortSelect.value);
+            const button = rankingHeaders[selectedIndex];
+            const previousDirection = mobileSortDirections.get(selectedIndex);
+            let direction;
+            if (previousDirection) {
+              direction = previousDirection === "ascending" ? "descending" : "ascending";
+            } else {
+              direction = selectedIndex === 0 ? "ascending" : "descending";
+            }
+            button.closest("th").setAttribute(
+              "aria-sort", direction === "ascending" ? "descending" : "ascending");
+            button.click();
+            mobileSortDirections.set(selectedIndex, button.closest("th").getAttribute("aria-sort"));
+            mobileSortSelect.value = "";
+          });
+          document.querySelector(".ranking .table-wrap").before(mobileSort);
+        </script>
+        </body>
+        </html>
